@@ -1,0 +1,92 @@
+# MkDocs builds a static site from docs/ using the custom cinematic theme in theme/.
+site_name: "Keep the Steering Wheel | GH-700 Exam Prep"
+site_url: https://codess-aus.github.io/GH700-PrepClass/
+site_description: Cinematic, accessible GH-700 (Enhancing Operational Efficiency with Agentic AI) exam preparation.
+repo_url: https://github.com/codess-aus/GH700-PrepClass
+edit_uri: ""
+
+theme:
+  name: null
+  custom_dir: theme
+
+extra_css:
+  - css/site.css
+extra_javascript:
+  - js/site.js
+  - js/story.js
+
+plugins: []
+
+hooks:
+  - scripts/hooks.py
+
+extra:
+  verified: "2026-12-28"
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - md_in_html
+  - attr_list
+
+# Source slides (large PNGs) and raw lists are converted into pages and WebP art.
+exclude_docs: |
+  assets/
+  topics.md
+  resources.md
+
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: info
+    unrecognized_links: warn
+
+nav:
+  - Home: index.md
+  - Course map: map.md
+  - Chapters:
+    - chapters/01-welcome.md
+    - chapters/02-working-surface.md
+    - chapters/03-control-and-autonomy.md
+    - chapters/04-agents-and-models.md
+    - chapters/05-context-and-chat.md
+    - chapters/06-close-the-loop.md
+    - chapters/07-knowledge-check-1.md
+    - chapters/08-tokens-and-credits.md
+    - chapters/09-allowances-compute-budgets.md
+    - chapters/10-read-and-manage-usage.md
+    - chapters/11-choose-a-model.md
+    - chapters/12-least-privilege.md
+    - chapters/13-compare-evidence.md
+    - chapters/14-knowledge-check-2.md
+    - chapters/15-operating-checklist.md
+    - chapters/16-business-intent.md
+    - chapters/17-right-automation-problem.md
+    - chapters/18-map-the-process.md
+    - chapters/19-decision-rights.md
+    - chapters/20-workflow-patterns.md
+    - chapters/21-practical-use-cases.md
+    - chapters/22-workflow-specification.md
+    - chapters/23-version-and-recover.md
+    - chapters/24-knowledge-check-3.md
+    - chapters/25-prove-value.md
+    - chapters/26-baseline-and-targets.md
+    - chapters/27-inspect-run-evidence.md
+    - chapters/28-quality-scorecard.md
+    - chapters/29-cost-per-outcome.md
+    - chapters/30-improve-systematically.md
+    - chapters/31-knowledge-check-4.md
+    - chapters/32-agentic-workflows-intro.md
+    - chapters/33-traditional-vs-agentic.md
+    - chapters/34-anatomy-of-a-workflow.md
+    - chapters/35-security-guardrails.md
+    - chapters/36-aw-usage-and-billing.md
+    - chapters/37-organization-billing.md
+    - chapters/38-exam-day.md
+  - Workshop guide: workshop.md
+  - Sources and 2026 updates: sources.md
+  - Presenter transcript: speakernotes.md

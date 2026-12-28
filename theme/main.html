@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set is_home = page and page.is_homepage %}
+  {%- set meta = page.meta if page else {} %}
+  <title>{% if page and page.title and not is_home %}{{ page.title }} | {% endif %}{{ config.site_name }}</title>
+  <meta name="description" content="{{ (meta.lede or config.site_description) | e }}">
+  {% if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}">{% endif %}
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304060d'/%3E%3Cpath d='M7 22h6l6-12h6' stroke='%236ef7d0' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='7' cy='22' r='3' fill='%236ef7d0'/%3E%3Ccircle cx='25' cy='10' r='3' fill='%23ffd66e'/%3E%3C/svg%3E">
+  <link rel="preload" href="{{ 'fonts/mona-sans.woff2' | url }}" as="font" type="font/woff2" crossorigin>
+  <!-- Apply the saved or system colour scheme before paint so there is no flash. -->
+  <script>
+    (function () {
+      var d = document.documentElement, s = null;
+      try { s = localStorage.getItem("gh700-theme"); } catch (e) {}
+      d.dataset.theme = s || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+      d.classList.replace("no-js", "js");
+    })();
+  </script>
+  {% for path in config.extra_css %}<link rel="stylesheet" href="{{ path | url }}">
+  {% endfor %}
+</head>
+<body class="{{ 'is-home' if is_home else 'is-chapter' }}"
+      data-hue="{{ meta.hue or 168 }}" data-energy="{{ meta.energy or 1 }}" data-control="{{ meta.control or 60 }}">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Living world layer: decorative, so hidden from assistive technology. -->
+  <canvas id="world" aria-hidden="true"></canvas>
+
+  <header class="hud" aria-label="Site controls">
+    <a class="hud__brand" href="{{ nav.homepage.url | url }}" aria-label="GH-700 Prep home">
+      <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path d="M5 22h7l7-12h8" class="hud__mark"/><circle cx="5" cy="22" r="3"/><circle cx="27" cy="10" r="3" class="hud__mark-end"/></svg>
+      <span>GH-700</span>
+    </a>
+
+    <!-- Story meter: how much of the steering wheel the human keeps (illustrative). -->
+    <div class="meter" role="group" aria-labelledby="meter-label">
+      <svg class="meter__dial" viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+        <circle cx="22" cy="22" r="18" class="meter__track"/>
+        <circle cx="22" cy="22" r="18" class="meter__fill" pathLength="100"/>
+        <line x1="22" y1="22" x2="22" y2="8" class="meter__needle"/>
+      </svg>
+      <p class="meter__text"><span id="meter-label">Human control</span> <strong id="meter-value">{{ meta.control or 60 }}%</strong> <span class="meter__note">(illustrative)</span></p>
+    </div>
+
+    {% if is_home %}<nav class="dots" aria-label="Story acts"><ol id="dots"></ol></nav>{% endif %}
+
+    <div class="hud__actions">
+      <a class="btn btn--ghost" href="{{ 'map/' | url }}">Course map</a>
+      <button class="btn btn--icon" id="theme-toggle" type="button" aria-pressed="false">
+        <span class="sr-only">Dark mode</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="i-moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><g class="i-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></g></svg>
+      </button>
+      <button class="btn btn--icon" id="sound-toggle" type="button" aria-pressed="false">
+        <span class="sr-only">Sound</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="i-wave" d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/><path class="i-mute" d="M16 9l6 6M22 9l-6 6"/></svg>
+      </button>
+      <button class="btn btn--icon" id="motion-toggle" type="button" aria-pressed="false">
+        <span class="sr-only">Pause motion</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path class="i-pause" d="M8 5v14M16 5v14"/><path class="i-play" d="M7 5l12 7-12 7z"/></svg>
+      </button>
+      {% if is_home %}<button class="btn btn--accent" id="pitch-open" type="button">▶ Pitch mode</button>
+      {% else %}<a class="btn btn--accent" href="{{ nav.homepage.url | url }}#pitch">▶ Pitch mode</a>{% endif %}
+    </div>
+  </header>
+  <p id="announcer" class="sr-only" aria-live="polite"></p>
+
+  <main id="main" tabindex="-1">
+  {% if is_home %}
+    {{ page.content }}
+  {% else %}
+    <section class="hero hero--chapter{{ '' if meta.hero else ' hero--plain' }}" aria-labelledby="page-title">
+      {% if meta.hero %}
+      <div class="hero__bg" style="background-image:url('{{ ('img/' ~ meta.hero ~ '-800.webp') | url }}')" aria-hidden="true"></div>
+      {% endif %}
+      <div class="hero__inner">
+        <div class="hero__text">
+          {% if meta.kicker %}<p class="kicker">{{ meta.kicker | e }}</p>{% endif %}
+          <h1 id="page-title" class="title-shimmer">{{ page.title }}</h1>
+          {% if meta.lede %}<p class="lede">{{ meta.lede | e }}</p>{% endif %}
+          <svg class="motif" viewBox="0 0 320 60" aria-hidden="true"><path d="M4 44 H110 L140 16 H210 L240 44 H316"/><circle cx="4" cy="44" r="5"/><circle cx="140" cy="16" r="5"/><circle cx="316" cy="44" r="6" class="motif__end"/></svg>
+          {% if meta.domain %}<ul class="chips" aria-label="Exam domain">{% for d in meta.domain %}<li>{{ d | e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+        {% if meta.hero %}
+        <figure class="art art--hero">
+          <img src="{{ ('img/' ~ meta.hero ~ '-1600.webp') | url }}"
+               srcset="{{ ('img/' ~ meta.hero ~ '-800.webp') | url }} 800w, {{ ('img/' ~ meta.hero ~ '-1600.webp') | url }} 1600w"
+               sizes="(min-width: 1000px) 55vw, 100vw" width="1600" height="900" alt="{{ meta.alt | e }}" fetchpriority="high">
+          <figcaption><a href="{{ ('img/' ~ meta.hero ~ '-1600.webp') | url }}">Open the full-size slide</a></figcaption>
+        </figure>
+        {% endif %}
+      </div>
+    </section>
+
+    <article class="chapter">
+      {% if meta.objectives %}
+      <aside class="objectives" aria-labelledby="obj-title">
+        <h2 id="obj-title">Exam objectives on this page</h2>
+        <ul>{% for o in meta.objectives %}<li>{{ o }}</li>{% endfor %}</ul>
+      </aside>
+      {% endif %}
+      <div class="prose">
+        {{ page.content }}
+      </div>
+      {% if meta.sources %}
+      <aside class="sources" aria-labelledby="src-title">
+        <h2 id="src-title">Sources for this page</h2>
+        <ul>{% for s in meta.sources %}<li><a href="{{ s.url | e }}">{{ s.title | e }}</a></li>{% endfor %}</ul>
+        <p>Last verified: <time datetime="{{ config.extra.verified }}">{{ config.extra.verified }}</time></p>
+      </aside>
+      {% endif %}
+      <nav class="pager" aria-label="Previous and next page">
+        {% if page.previous_page %}<a class="pager__prev" href="{{ page.previous_page.url | url }}"><span>Previous</span> {{ page.previous_page.title }}</a>{% endif %}
+        {% if page.next_page %}<a class="pager__next" href="{{ page.next_page.url | url }}"><span>Next</span> {{ page.next_page.title }}</a>{% endif %}
+      </nav>
+    </article>
+  {% endif %}
+  </main>
+
+  <footer class="footer">
+    <p>Independent GH-700 study companion built from this repository's slides and transcript, checked against GitHub Docs and Microsoft Learn. Not an official Microsoft or GitHub product. Last verified <time datetime="{{ config.extra.verified }}">{{ config.extra.verified }}</time>.</p>
+    <p><a href="{{ 'map/' | url }}">Course map</a> · <a href="{{ 'workshop/' | url }}">Workshop guide</a> · <a href="{{ 'sources/' | url }}">Sources and 2026 updates</a> · <a href="{{ 'speakernotes/' | url }}">Presenter transcript</a> · <a href="{{ config.repo_url }}">Repository</a></p>
+  </footer>
+
+  {% if is_home %}
+  <dialog id="pitch" class="pitch" aria-labelledby="pitch-title">
+    <div class="pitch__stage">
+      <img class="pitch__img" id="pitch-img" alt="" width="1600" height="900">
+      <div class="pitch__caption">
+        <p class="kicker" id="pitch-kicker"></p>
+        <h2 id="pitch-title">Pitch mode</h2>
+        <p class="pitch__script" id="pitch-script"></p>
+      </div>
+    </div>
+    <div class="pitch__bar" aria-hidden="true"><span id="pitch-progress"></span></div>
+    <div class="pitch__controls">
+      <button class="btn" type="button" id="pitch-prev">◀ Previous</button>
+      <button class="btn btn--accent" type="button" id="pitch-play" aria-pressed="false">▶ Play</button>
+      <button class="btn" type="button" id="pitch-next">Next ▶</button>
+      <button class="btn" type="button" id="pitch-narrate" aria-pressed="false">Narrate</button>
+      <label class="pitch__voice">Voice <select id="pitch-voice"></select></label>
+      <button class="btn" type="button" id="pitch-script-toggle" aria-pressed="true">Script</button>
+      <span id="pitch-count" aria-live="polite"></span>
+      <span id="pitch-status" aria-live="polite"></span>
+      <button class="btn" type="button" id="pitch-close">Close ✕</button>
+    </div>
+  </dialog>
+  {% endif %}
+
+  {% for path in config.extra_javascript %}<script src="{{ path | url }}" defer></script>
+  {% endfor %}
+</body>
+</html>
