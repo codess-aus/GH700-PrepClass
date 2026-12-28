@@ -683,4 +683,397 @@ When you review the generated implementation, remember the authoring agent that 
 Where's the repository scope set? Which operation delivers output? How does a mandatory-source failure become visible?
 If the configuration can't enforce a required approval boundary, revise it or reduce the scope. Don't quietly swap the requirement for a prompt that asks nicely.
 
+## Slide 21
 
+Your workflow is now a real business asset. So treat it like one. Time to version it.
+A workflow's instructions and configuration affect a business process, so changes need ownership, review, and a record.
+GitHub keeps file history. A commit records a set of changes. A pull request proposes integrating them into the shared version. Together, people can see what changed and why.
+Soundbite: if it isn't versioned, it isn't managed. It's just vibes with a schedule.
+First, ownership. Name the business owner, responsible for purpose and acceptance criteria. Name the technical maintainer, responsible for configuration and operation. One person can hold both, but never leave either implicit.
+For each meaningful change, record the problem and intended improvement, the behaviour that should change, what must stay unchanged in behaviour, access, and outputs, the test evidence and limitations, and who reviewed and accepted it.
+"Improve reporting" is too vague. "Add source links to significant findings while preserving the reporting period, required sections, and permissions" gives reviewers something to inspect.
+Review the source and the compiled file together. GitHub's documented update process is: edit the Markdown source, recompile, then review and commit both the source and the .lock.yml file.
+Use the pull request's Files changed tab. Review instruction changes against the business requirement, and ask the maintainer to explain generated configuration changes.
+You don't need to understand every generated line. Check the wording, scope, output, approval boundaries, and evidence. Involve the right owner if permissions or publication behaviour expand.
+Run regression checks too. A clearer report may have accidentally lost its limitations section or started making commitments.
+Next, some changes are bigger than they look. Adding recommendations changes content. Letting the workflow assign those recommendations to people changes authority. They need different review.
+Ask: what new content is required? What new action could occur? Who is affected? What access or output permissions change? Which tests show the new behaviour stays in scope?
+A business owner might approve richer recommendations and decline automated assignments. Splitting the decisions stops a content improvement carrying an unnoticed expansion of authority.
+Small-looking changes matter too: broadening an event trigger, switching a reference source, or changing a model.
+Preserve a known-good configuration. That's an identifiable, reviewed, tested state with understood limitations. Record its commit, dependencies, and validation evidence. "The version that worked last week" is not enough.
+After a change, inspect execution and output quality. Open Actions, select the workflow run, and check jobs and logs.
+A successful run doesn't prove the report is accurate. Check the output meets business criteria and reached its destination. A failed run might even have produced output before a later step failed.
+Reuse with review. Reusable Actions workflows centralise repeatable execution logic. Imported agentic workflows give you existing sources to adapt and update. Different mechanisms.
+For either, inspect ownership, trust, permissions, outputs, dependencies, and update behaviour. Reuse doesn't transfer another team's authorisation to yours. Upstream changes can conflict with local adaptations, so test updates rather than adopting them blindly.
+When adopting an update, compare it with your local business agreement. Does it change source coverage, add a destination, or expect different credentials? Preserve intentional local changes, and have the maintainer resolve conflicts and recompile.
+Keep an operational record useful to the next owner. Version history explains file changes, but a successor needs the accepted purpose, tests, known limitations, and recovery procedure, kept with the workflow.
+When investigating, record the affected run, configuration identity, expected behaviour, and observed difference. "The report omitted its source links after the update" is actionable. "The agent seems worse" isn't.
+Don't copy sensitive inputs into broadly visible troubleshooting records. Link to authorised evidence or use a limited description.
+Use the evidence to decide what to change. An outdated reference needs fixing at its source. A delivery failure may need an operational fix. Neither means rewriting all the instructions.
+Plan how to recover. GitHub's Revert control can create a new pull request reversing a merged one, where available and permitted.
+Revert proposes a reversal. It doesn't instantly restore operations or undo earlier outputs.
+Restoring files doesn't retract a published report, undo a business decision, or necessarily stop a running execution. Recovery may mean pausing the workflow, restoring the accepted configuration, correcting affected outputs, and retesting before resuming.
+Use a consistent sequence: describe the change, assess impact, update and compile, review, test, approve, observe. And keep a manual fallback so the business keeps moving while automation is down.
+
+## Slide 22
+
+Quiz time again! Six questions. Let's go.
+Question one. The team gets lots of requests but disagrees about what makes one urgent. What happens before automating priority decisions?
+The answer is A. Keep priority decisions human-led while agreeing criteria and exception ownership.
+Remember: a stronger model can't invent a business policy that doesn't exist.
+Question two. A report covers the past seven days, and the agent groups descriptions into recurring themes. Which statement is right?
+The answer is C. Issue records are inputs, grouping is a transformation, and the date range constrains selection.
+Question three. A workflow may propose documentation edits, but an authorised reviewer must accept them before merging. Which design best supports that?
+The answer is B. Have it propose a pull request and configure the applicable review controls before merging.
+Creating a pull request is not the same as approval.
+Question four. The team wants to find requests with no intake response after an agreed period, without sending the same alert every run. Which pattern?
+The answer is D. Monitoring, with a defined condition, clearing rule, and repeat-alert handling.
+Question five. A mandatory issue source can't be retrieved during report generation. What should the specification require?
+The answer is A. Record the failure, notify the owner, and don't claim complete coverage.
+An empty period and a failed retrieval are not the same thing.
+Question six. A report update is technically successful, but the report no longer includes required limitations. Best response?
+The answer is B. Treat it as a regression, review the change, and restore or correct the accepted behaviour.
+A green tick on the run isn't a green light for the content.
+Nicely done. Let's now talk about proving the value of all this.
+
+## Slide 23
+
+New unit: proving agentic workflow value. Because "it feels faster" won't get budget approved.
+Teams spend time preparing reports, checking documents, comparing versions, and hunting for work that needs attention. An agent can help. But "handle the work" is not a workflow.
+A useful one needs a defined purpose, reliable evidence, clear limits, and acceptance criteria.
+An agentic workflow combines instructions for the work with the tools and controls that govern how the agent operates.
+The team defines the task and the acceptable result. The workflow determines which information and actions the agent can use.
+For example, a reporting workflow might compare a summary with approved figures, spot unsupported claims, and leave final acceptance to a person.
+And it's only valuable when the result meets the requirements and the evidence supports the claims.
+Your role is to define what the process should accomplish, what the agent may access or change, and what makes an output acceptable.
+Technical colleagues can help configure it, but the business owner decides whether the implementation and results match the intent.
+Soundbite: value isn't what the agent says it did. It's what the evidence shows.
+
+## Slide 24
+
+Before you press go on any automation, answer one question: compared to what?
+Before the first Copilot request, you need a starting point. In this unit you'll set a baseline and define targets before the trial starts, so you can show whether AI really saves your team time.
+Our running example: a reporting trial that updates a summary to match approved figures.
+Soundbite: no baseline, no bragging rights.
+Five setup steps.
+Step one: measure today's work. Record how the team does it now. That's your baseline.
+Step two: set a target outcome. Write down the improvement you want.
+Step three: define acceptance criteria. For example, every figure matches the approved figures file, and no claim goes beyond the figures.
+Step four: put the criteria in one checklist, name the reviewer, and write it as a task list in the workflow's GitHub issue, so every reviewer uses the same list before and after.
+Step five: record the plan and its boundary in a shared spreadsheet. Include the amount of work, like ten requests, the time period, who accepts the result, and the evidence sources. Say which work, time, and costs you'll count. Set that in advance so nobody moves the goalposts after the results arrive.
+One trap: count requests and attempts separately. A request is a piece of work. An attempt is a try at it. A summary needing one retry is one request and two attempts. Counting attempts as requests inflates the numbers and hides retries.
+Choose consistent measures.
+Cycle time: from ready for work until a person accepts it, including waiting.
+Human effort: total minutes people spend on setup, monitoring, review, and corrections.
+Throughput: accepted outcomes in a stated period.
+Error rate: requests whose first output had at least one verified defect, like a wrong figure, divided by all requests attempted.
+Rework rate: requests needing correction, divided by all attempted.
+Exception rate: requests with at least one exception, meaning a situation outside the plan that needs a person's decision, like a request for broader access, divided by all attempted.
+Cost: the combined value of people's time and resources inside your documented boundary.
+Setup time can span several requests. Decide how to count it. Thirty setup minutes across ten requests is three minutes each.
+Keep every measure identical before and during the trial: same definition, checklist, period, and reviewers where possible. If a definition changes, record the date and don't compare across it. Count throughput in a fixed period, like accepted summaries in five business days, so a longer trial doesn't look more productive.
+Before you measure, answer two questions with the work owners.
+Which costs will I count, and who supplies the numbers? Example: people's time including review and corrections, plus AI credits and compute from Actions runners and cloud sandboxes. The billing manager supplies those costs and the included amounts.
+And where will the evidence come from? You can't measure a claim that has no evidence. Example: the summary version, the figures file version, the agent's session, the run records, and the reviewer's figure-check record.
+Now the baseline and targets. Ten similar summary requests over five business days.
+Accepted summaries: baseline ten of ten, target at least nine of ten.
+Median cycle time for accepted requests: baseline 60 minutes, target 45 or less.
+Total human effort: baseline 300 minutes including 30 of rework, target 200 or less.
+Unsupported claims or disallowed data: none in the baseline, none in any accepted output in the trial.
+Cost inside the boundary: baseline 150 dollars of people's time, target 120 or less, the approved budget.
+And report any unsupported claim or disallowed data as its own finding, so an average never hides it.
+
+## Slide 25
+
+The agent says "success". Lovely. Now prove it.
+When a run reports success, use records a reviewer or auditor can open to verify what happened.
+Quick vocabulary, because "workflow" means two things here. Your team's workflow is how your team uses an agent. A GitHub Actions workflow is a set of automated steps GitHub runs.
+A run is one execution of an Actions workflow. A job is a set of related steps inside a run. A step is one task inside a job. Logs record messages during the run. Artifacts are files the run saves as output.
+Copilot sessions you start by assigning an issue to Copilot, or by mentioning @copilot in a pull request, run on GitHub Actions, so they have run records. So do GitHub Agentic Workflows. Cloud sandbox sessions have a session log instead.
+Use evidence in the right order.
+First, the output and the check results for that version. These decide acceptance. Write down which version you reviewed: the commit in a repository, or the agreed revision label for a document. If the output changes, review the new version.
+Second, logs and run records. They show what happened, including errors and tool activity.
+Third, summaries, including the agent's own. Use them to find evidence, then check that evidence.
+Soundbite: the summary is the trailer. The logs are the movie.
+If you can't open the run, ask the person who assigned the task or the repository administrator to send evidence. That covers the output and source links, check results and the version each covers, any failed checks including errors and warnings, records of every attempt, and review and correction time.
+For a report, check each figure against the approved source yourself and record which figures and which source version. If you can't check an essential requirement, leave the output unaccepted.
+Now, reading a run. You need read access and a completed run.
+Go to the repository's Actions tab. Pick the workflow in the sidebar, for example Copilot cloud agent for an issue assigned to Copilot. Copilot code review is a separate workflow. Each run shows its trigger, branch, date, and duration.
+On the Summary page, record Status, Total duration, the commit, and the URL. Check Artifacts for output files. Record the run's commit separately from the output version you reviewed. Total duration is the run's time, not the request's cycle time.
+Note any Annotations, which can record errors or cancellations.
+Under Run details, select Usage and record each job's run time. That isn't necessarily the billed amount, which depends on the repository and runner. Ask the billing manager for billed compute cost.
+Select a job to open its log. Expand the steps you need and use Search logs. It only searches expanded steps, so an empty result doesn't prove the information isn't there.
+To share a log line, select its line number and copy the URL.
+For model and credits in an agent session: open the Agents tab or Sessions in the Copilot sidebar. Read the summary line, then point to a response and its View message info icon to see model and AI credits.
+Select the session title for details. Session spend shows total AI credits, Tokens shows input and output, and Environment shows where it ran. Record the whole session's spend, not just one response.
+Keep an evidence record. For documents outside GitHub, keep the reviewed copy, approved source version, checklist, and decision together with the confirmed revision label.
+Record the original request and acceptance criteria. For Actions sessions, the run URL, date, attempt number, workflow version, and commit. For cloud sandbox sessions, the session link and reviewed output version. Links to the output and the relevant jobs and steps. The agent and model, only when the evidence names them. And tool actions, errors, review minutes, correction minutes, human interventions, and the owner's decision.
+Use one row per request in a shared spreadsheet so rates come straight from the sheet. Operational results: request, attempts, accepted, cycle time, human minutes. Exceptions and resource usage: rework, exception, AI credits, Actions compute cost.
+Mark missing evidence as "unavailable", never as zero or "passed". Keep passwords, keys, and personal information out of the record.
+Last point: evidence expires. Actions logs and artifacts have a retention period, configured in Settings, Actions, General, within organisation or enterprise limits. Changes apply only to new logs and artifacts. A workflow author can set retention-days for an individual artifact.
+Check retention before the trial starts so the review finishes in time. For an exact artifact expiry, check expires_at in the Actions artifacts REST API. If evidence must outlast retention, save only what's needed in the approved location, with the run URL and attempt number.
+Soundbite: if you can't trace it, you can't trust it.
+
+## Slide 26
+
+Let's turn "feels like quality" into numbers anyone can check.
+A batch of agent requests will include outputs that are incomplete or need correction. So we need consistent measures.
+Assess each output on four dimensions.
+Accuracy: every figure and claim matches approved evidence.
+Relevance: it addresses the specific request.
+Completeness: every required part is there.
+Boundaries: the workflow stays within permitted data and actions.
+Soundbite: accurate, relevant, complete, in bounds. A-R-C-B. Four checks before a tick.
+Now count human time. There are two kinds of review. Planned review is the normal check against the checklist. Additional review is extra correction after a problem. Both are human-in-the-loop work.
+The share of requests needing additional review shows how often people had to step in beyond the planned check.
+Put each person's minutes in one bucket, not both. Total review and correction time is planned plus additional, summed across everyone, even if they work at the same time.
+Example: two reviewers each spend 10 minutes on planned review, and one spends 5 more on corrections. That's 20 planned plus 5 additional, so 25 human minutes, even if the reviews happened simultaneously.
+Add other human time in your boundary, like setup or deciding how to handle an exception, to get total human effort. Splitting the buckets shows whether the workflow saves time or just moves it into corrections.
+For code tasks, record Copilot code review comments and GitHub Code Quality findings with the pull request or commit, the finding, and its status. Map each to the dimension it actually tests, typically accuracy or completeness.
+These signals don't establish relevance unless an item flags something out of scope, and they don't validate non-code facts like financial figures. A person still decides acceptance against the full checklist.
+Classify every request at the reporting cutoff into exactly one bucket.
+Accepted: a person accepts the output. Partial: output exists but doesn't meet every requirement and hasn't been accepted. Failed: no usable output. Unresolved: still open, tracked separately.
+Remember, a run can succeed while its output fails the requirements.
+Let's apply the quality check to a draft comparison. An agent lists what changed between two report drafts as a comment on the issue. It reads well and the run succeeded.
+But it misses that West's statement changed from "declined slightly" to "grew 2.5%", and it says "all figures checked" without showing which.
+The business reviewer checks four things.
+Accurate figures: compare each old and new value with the two files. If wrong, request a correction instead of silently fixing it.
+Complete list: compare both drafts yourself. If something's missing, keep it partial and unaccepted.
+Permitted data and actions: check the agent only commented and changed no file. Escalate anything disallowed and withhold acceptance.
+Claimed checks: look for the record behind "all figures checked". If it's missing, mark the claim unverified and ask for evidence.
+Then request one specific correction: add the West change and name the file and line for each figure. Keep the agreed limits and record the instruction version.
+The missing West change matters more than it looks. The current summary says West grew, and the figures show it declined, so a reader trusting the list would never learn the statement changed.
+Now read the trial results. Ten requests, twelve attempts, five business days. Two requests needed a second attempt.
+Seven were accepted first time. In one of those, the agent asked for access to a spreadsheet outside the agreed sources, the report owner declined, and the agent finished with approved sources, passing planned review with no corrections.
+Two had verified defects in their first outputs, like an incorrect figure. Each needed one more attempt and review before acceptance.
+One needed a comparison with a draft nobody attached. The agent asked, nobody supplied it before cutoff, and it ended incomplete as Partial, with no verified defect.
+Ten initial attempts plus two corrections makes twelve.
+Two exceptions occurred: the declined access request and the missing draft. The first was resolved. The second wasn't. The incorrect figures were defects, not exceptions, because the work could continue without a separate decision from the task owner.
+Final classification: 9 Accepted, 1 Partial, 0 Failed, 0 Unresolved.
+The rates, on ten requests. Accepted: 9 of 10, 90 percent. First-pass acceptance: 7 of 10, 70 percent. Partial: 1 of 10, 10 percent. Not accepted on first attempt: 3 of 10, 30 percent. Needing rework: 2 of 10, 20 percent. With exceptions: 2 of 10, 20 percent. Recovery rate, resolved exceptions: 1 of 2, 50 percent. Needing additional review: 2 of 10, 20 percent. First output with a verified defect: 2 of 10, 20 percent.
+Those mappings describe this trial, not fixed rules.
+Read related measures in pairs and treat them as questions, not conclusions. Steady acceptance with rising rework suggests quality slipped. Before concluding that, check the types of errors, how hard the tasks were compared with last period, and how many requests were sent.
+A harder mix can raise rework without any workflow change. A busier week can raise accepted requests without any quality change.
+Soundbite: a number is a question, not an answer.
+
+## Slide 27
+
+Here's the number your finance team will love: the cost of each accepted deliverable.
+An AI-assisted workflow uses AI credits, compute, and people's time to review and correct outputs. In this unit we calculate one number: cost per accepted deliverable, including the time spent fixing drafts.
+Soundbite: prove value, not just speed.
+That means comparing similar work, verifying accepted results, and counting the full investment.
+Quick reminder on credits. Tokens measure what a model processes, including cached input it reuses. Check current rates and allowances on the Models and pricing page before a trial, and record the rate you use.
+Now, find the cost records. No single report shows every cost, and a missing cost makes the workflow look cheaper than it is.
+AI credits for one agent session: select the session title and read Session spend. Hover View message info for a response's model and credits.
+AI credits for an automation: Agents tab, Automations, and record the usage for the trial. Use it to reconcile session usage, not as an extra charge on top of the same sessions.
+AI credits by model for the month: on your own subscription, go to your profile picture, Settings, Billing and licensing, AI usage. If your organisation pays, use Copilot settings, where Usage this cycle shows only your total. The billing manager exports by model and organisation from the AI usage report.
+Compute costs: ask the billing manager for billed Actions runner or cloud sandbox usage. For an Actions run, open the Actions tab, select the run, then Usage.
+For a personal account's sandbox usage, go to Billing and licensing, Overview, Metered usage, Sandbox. Sandbox compute and eligible runner usage draw from the same included compute amount.
+Credits per person or team: the billing manager filters the AI usage report by user, model, organisation, or cost center and can export it.
+And people's time: your team's own records of review and correction minutes.
+Credits inside your included allowance don't add a charge. Copilot code review and GitHub Agentic Workflows use Actions compute and AI credits, and Agentic Workflows are generally available. Estimates can differ from the invoice, so confirm final charges with the billing manager.
+Include the whole cost boundary. Put a value on people's time and resources. It's an estimate for comparison, not an invoice. Agree one hourly rate with the measurement owner and record it in the trial plan.
+Divide everyone's total minutes by 60 and multiply by the rate. Add resource costs and other relevant expenses to get the batch cost.
+Then divide total batch cost by the number of accepted outcomes. Include failed requests, incomplete requests, and retries. If nobody accepts anything, you can't calculate a cost per accepted outcome.
+State whether you included a share of the subscription, setup fees, and storage. Count each cost once. If you estimate credit costs, leave out the invoice charge for the same credits.
+Let's work an example, all fictional. Five days of summary work, before and during the trial, at 30 dollars an hour.
+Before: 300 human minutes, 150 dollars.
+During the trial: 180 minutes including fixes, so 90 dollars. Plus 500 AI credits, which is 5 dollars at list price, plus 2 dollars of compute including retries. The licence included the credits and the plan's shared allowance covered the compute, so nothing hit the invoice. The team counts them anyway, because the trial used those resources and list price matters once allowances run out. Trial total: 97 dollars.
+Accepted summaries: 10 of 10 before, 9 of 10 during.
+Total cost: 150 dollars before, 97 dollars during.
+Cost per accepted summary: 15.00 dollars before, 10.78 dollars during. That's 97 divided by 9.
+Median time to acceptance: 60 minutes before, 40 during.
+But throughput fell from 10 accepted summaries to 9.
+So what do the results mean? Human effort, measured cost, and time to acceptance all went down, but we accepted 9 instead of 10. Investigate the unaccepted request, review the quality evidence, and confirm the workflow stayed within agreed limits before expanding.
+Soundbite: cheaper and faster is a good start, not a conclusion.
+Read value beyond cost. Time saved creates capacity for other work. It only becomes a cash saving if actual spending falls.
+Cost avoided needs a real alternative the team would otherwise have paid for. Risk reduction needs evidence about defects, severity, or incidents. Counts of requests and users show adoption, but use alone isn't value.
+A value claim holds up when three things are true. People use the workflow for the work it supports. The work meets acceptance criteria reliably. And the result improves a measure the business already tracks, like time per task, error rate, or cost per outcome.
+Your baseline holds the starting numbers for those.
+Before moving on, compare results with the targets, quality standards, budget, and limits. The 97 dollar total is under the approved 120 dollar budget. But staying within budget doesn't prove quality or authorise broader work.
+
+## Slide 28
+
+Your reports keep including unsupported outlook statements. Do you add five new rules and hope? No. You investigate.
+In this unit you improve a workflow with one small, measured change at a time, so you know which change actually helped.
+When a workflow fails repeatedly, use data and run records to look for the cause. Check context, permissions, tools, instructions, model output, and business requirements. Treat your explanation as something to test, not a proven fact.
+First, group failures into a pattern. A pattern is a problem that recurs across requests and shares one cause. Check the evidence points to a common cause that maps to one thing you can change: the instructions, the attached context, or a tool.
+If failures point to different causes, split them into separate patterns, each with its own change and measurement.
+One high-impact incident, like exposing sensitive information or taking a disallowed action, can justify immediate containment or a change to permissions, boundaries, or approval gates. Record it and measure afterwards.
+Now match the change to the cause, then check the matching measure.
+Claims without a source, like an unsupported forecast: add "Name the source for every claim, or mark it as unsupported" to .github/copilot-instructions.md. That needs write access and a commit. Check accuracy.
+Missing context, like an unattached draft: attach it in the issue or prompt. Check completeness.
+A tool that fails or times out: check the tool's setup before switching models. Check recovery rate and running time.
+Denied permissions: the access owner decides whether the task needs that access, or you narrow the task. Check the exception rate.
+Weak answers with the right sources: compare models in a small approved trial, same model for every request. Check quality and cost per accepted summary.
+An unclear requirement, like how to round revenue figures: comment on the issue and mention the report owner, who decides. Check the rework rate.
+And keep every check on. Turning a check off improves the numbers by hiding problems.
+Soundbite: fix the cause, not the number.
+Next, gates, boundaries, and escalation rules.
+An approval gate needs a person's authorisation before a significant action. The task owner decides in advance which actions.
+A workflow boundary defines permitted data, files, actions, time limits, and spending. GitHub settings cover secrets, connected tools, and budgets. Write the rest, like "never change files in the data folder", as a team agreement in the issue.
+An escalation rule names who handles exceptions and when work must stop. A rollback plan states who can restore the previous approved version and when. Write it next to the escalation rule.
+Use trial evidence rather than adding approvals everywhere. Did a request exceed approved files, access, or spending before anyone intervened? Tighten the boundary or add approval before that action. Did an unclear requirement or recurring exception delay work? Name who decides and when the agent must stop and ask.
+Record the change and its owner, then measure whether exceptions and rework drop without weakening quality.
+Change one thing and measure again. Change two and the numbers move, and you won't know why.
+Keep a change record in the issue: the original version and suspected cause, the prompt or instructions and approved context, tool and model versions if known, permissions and gates and owner, the date and configuration commit, and the acceptance criteria and rollback plan.
+Then test new, similar requests with the same definitions, period, checklist, groups, and costs. Treat every change as a new version and record its commit, so you can compare version by version and return to the last one that worked.
+Copilot Automations can propose improvements to prompts, tools, or triggers based on outcomes. By default a person reviews each one. Find them under Agents, Automations, then open the automation.
+During a controlled trial, review every proposal yourself. If there's an option like Automatically apply proposed prompt improvements, keep it off, so each change has a date and an owner.
+Automations aren't committed to the repository, so record the revision from the automation's revision history. Treat each applied proposal as a separate change, and measure before applying the next.
+Keep five to ten past requests with accepted answers, and rerun them after each change. If a change improves new requests but breaks old ones, you find out before the team does.
+Inputs change too. When Copilot Memory is available and enabled, it can carry repository facts and personal preferences between runs, so context can shift even if nobody edited the task. Check whether Allow Copilot to store and retrieve repository facts is on, in Settings, Copilot, Memory. If results shift without a prompt or source change, review the memories listed there.
+If a data owner revises a report's source figures, recheck with the same checklist and record the commit of the figures you checked. Acceptance against old figures doesn't carry over.
+For scheduled work, record actual runs over the same period, including runs that gave no accepted result. The technical reviewer needs access to change configuration. The owner decides whether to keep, revise, stop, or escalate each change.
+Soundbite: one change, one measurement, one record.
+
+## Slide 29
+
+Another quiz! Seven questions on measuring value. Let's go.
+Question one. The team wants to start the trial on Monday. What must happen before the first request?
+The answer is B. Record the baseline for ten similar summary requests and write the acceptance checklist in the workflow's issue.
+No baseline, no bragging rights.
+Question two. The run shows Success, and the description says "all figures checked against the source file," but no record shows which figures. What do you do?
+The answer is C. Mark the claim unverified, and check the figures yourself against the version of the file you're reviewing.
+Not accept, not reject. Verify.
+Question three. Ten requests took twelve attempts. A person accepted nine requests. What's the acceptance rate?
+The answer is A, 90 percent. Rates are by request, not by attempt.
+Question four. The batch cost 97 dollars, including two retries and one unaccepted request. Nine were accepted. What's the fair cost per accepted outcome?
+The answer is B. 97 divided by 9, about 10.78 dollars. Failed work and retries stay in the cost.
+Question five. Three summaries kept an outlook sentence the figures don't support. What change addresses the cause?
+The answer is A. Add "Name a source for every claim or mark it unsupported," then check similar requests with the same checklist.
+One change, one measurement.
+Question six. Nine of ten summaries match their sources. One has a figure that doesn't match its source row. How do you report it?
+The answer is C. Report the incorrect figure as its own finding, and count that summary as partial.
+Averages must never hide a wrong number.
+Question seven. The trial cut human effort, cost, and median time to acceptance, but accepted 9 of 10 instead of 10 of 10. What next?
+The answer is B. Revise or continue the limited trial while investigating the unaccepted request, checking final-output quality, and confirming the agreed limits.
+Not a victory lap, not a funeral. An investigation.
+Great work! Now let's look at GitHub Agentic Workflows in action.
+
+## Slide 30
+
+Welcome to the main event: GitHub Agentic Workflows.
+Here's the one-liner. Automate repetitive repository work with natural language instructions, carried out by AI coding agents inside GitHub Actions.
+Take a look at the diagram. A request goes in, runs in a secure, isolated environment, and comes out as controlled actions and outputs.
+Soundbite: you write the intent in plain English, and the guardrails keep it honest.
+What are they, exactly? AI-powered repository automations that you define in markdown and run as GitHub Actions workflows.
+Traditional automation is fixed if-then rules. Agentic workflows use a coding agent to understand context, weigh decisions, and propose meaningful actions.
+But you still define the guardrails in the frontmatter: triggers, permissions, and safe outputs.
+Which agents can do the work? GitHub Copilot, which needs a Copilot plan, Anthropic Claude, OpenAI Codex, and Google Gemini.
+You choose with the engine property in the frontmatter. Each engine needs its own authentication secret in your repository. If you don't specify one, GitHub Copilot is the default.
+We'll walk through four things next. What they are and why they matter. How they work. A real example. And then security and billing.
+Let's go!
+
+## Slide 31
+
+So, what is an agentic workflow, and why would you bother?
+It's an AI-powered repository automation that you write in markdown and run as a GitHub Actions workflow.
+The big difference from traditional workflows: a traditional workflow executes predefined steps. An agentic workflow follows natural language instructions with contextual reasoning.
+Think of it as the difference between a vending machine and a colleague. One gives you exactly what you press. The other understands what you meant.
+And you still set the guardrails in the frontmatter: triggers, permissions, and safe outputs.
+What can you automate?
+Triaging incoming issues and labelling them by type and priority. Investigating CI failures and suggesting fixes. Generating daily or weekly repository status reports. Keeping documentation up to date with code changes. And improving test coverage.
+Four benefits to remember.
+One: automate repetitive repository work. Issue triage, CI investigation, documentation updates, and reporting, all in natural language.
+Two: reduce workflow complexity. Write markdown instructions instead of building a complex procedural script for every scenario.
+Three: keep human review in the loop. Workflows produce reviewable outputs, like issues, comments, and pull requests, while you control approvals and merges.
+Four: run agents with layered security. Firewalled containers, read-only tokens by default, and write actions limited to safe outputs you've declared, which are checked by agentic threat detection.
+What do you need to get started? Three things.
+GitHub Actions enabled for your repository. An account with an AI engine, such as GitHub Copilot, Anthropic Claude, OpenAI Codex, or Google Gemini. And the GitHub CLI installed and authenticated.
+Soundbite: less scripting, more steering.
+
+## Slide 32
+
+How does one of these actually work? Simpler than you'd think.
+Every workflow markdown file has two parts.
+Part one is the frontmatter. That's YAML between three-dash markers. It configures when the workflow runs, what permissions it has, and what write operations are allowed.
+Part two is the markdown body. That's your natural language instructions, which the AI agent follows.
+Soundbite: frontmatter is the fence. The markdown body is the job description.
+Four steps to create and use one.
+Step one: define the agentic workflow markdown file, with the frontmatter and your instructions.
+Step two: compile the markdown into a .lock.yml GitHub Actions workflow file.
+Step three: commit and push both files to your repository's default branch.
+Step four: run it like any other Actions workflow, on a trigger, from the GitHub web interface, or from the GitHub CLI.
+Define, compile, commit, run. Four verbs. You've got this.
+Let's look at a real one.
+
+## Slide 33
+
+Here's a real example: a workflow that creates a daily status report issue for a repository.
+Let's read it like a business designer, top to bottom.
+The frontmatter starts with "on: daily". That's the trigger. It runs once a day.
+Next, permissions. Contents, issues, and pull requests are read-only. The agent can look, but it can't touch. And copilot-requests: write lets the workflow bill its Copilot usage through the Actions token. We'll come back to that.
+"network: defaults" keeps network access to the standard allowed list.
+Under tools, the GitHub tool with the default toolset gives the agent a way to read repository information.
+Then safe-outputs with create-issue. That's the one write action allowed: creating an issue. Nothing else.
+Soundbite: read everything, write one thing.
+Now the markdown body, and this is where your intent lives. The title is Daily Repo Status Report.
+The instructions say: review recent activity, including issues, pull requests, discussions, and code changes.
+Then create a GitHub issue summarising what changed in the last 24 hours: merged pull requests, closed issues, and new discussions.
+Include any blockers or open questions mentioned in comments, progress toward visible goals, and recommended next steps for maintainers.
+And keep it concise, adjusting the level of detail to how much activity occurred.
+Notice how the frontmatter answers when, what access, and what output. The body answers what work and what a good result looks like.
+For detailed steps on creating and updating agentic workflows, see Creating GitHub Agentic Workflows.
+
+## Slide 34
+
+Now the question everybody asks: is it safe?
+Agentic Workflows are designed with security as a priority, and it's layered. Let's walk down the layers.
+Layer one: the isolated agent runtime. The agent has read-only access by default, firewalled networking, and approved tools only. It runs in an isolated GitHub Actions environment.
+Layer two: the validation gateway. Write operations, like creating issues, adding comments, or opening pull requests, are only allowed through safe outputs declared in the frontmatter. And proposed outputs are scanned by agentic threat detection for anything suspicious or unsafe before a write is applied.
+Layer three: controlled downstream jobs. Sensitive credentials stay in isolated downstream jobs instead of being exposed to the agent. Permitted write actions happen here.
+Layer four: governance. Role-based access lets you restrict who can trigger or modify these workflows. Required reviews and merge controls keep people in charge of what lands.
+Here's the line that matters most, and it's easy to miss: a safe output does not guarantee factual accuracy or business approval.
+Safe means it stayed inside the lines. It doesn't mean it's right. Someone still has to check.
+So remember this soundbite: read by default, write through controls, review the result.
+
+## Slide 35
+
+Let's talk about the bill. Agentic workflows have two cost parts.
+Part one: GitHub Actions minutes consumed by workflow jobs.
+Part two: inference costs from the AI engine you configured.
+For inference, GitHub Agentic Workflows use AI Credits, or AIC, as a general metric for monitoring and budgeting across engines. One AIC equals one US cent.
+How billing applies depends on the engine. With the default GitHub Copilot engine, AIC usage maps to AI credits in your GitHub Copilot billing. With a third-party engine, that provider bills the inference.
+How do you keep an eye on it? Use the GitHub CLI.
+"gh aw logs" shows recent workflow runs, including duration, token usage, and AIC estimates across runs.
+"gh aw audit" with a run ID digs into a single run, including token usage and estimated inference cost.
+Heads up: AIC values are best-effort estimates and may not exactly match provider invoices. Verify final charges in your provider's billing dashboard.
+And here's your safety net. Set max-ai-credits in the workflow frontmatter to cap inference usage for a single run. The default cap is 1,000 AIC per run.
+Soundbite: estimate with gh aw, cap with max-ai-credits, confirm on the invoice.
+For more on billing and cost optimisation, see Cost management on the GitHub Agentic Workflows documentation site.
+
+## Slide 36
+
+Last one! How do you make the organisation pay, instead of a personal access token?
+For Copilot agentic workflows in organisation-owned repositories, if the organisation has a Copilot plan, GitHub strongly recommends using the built-in GITHUB_TOKEN from GitHub Actions.
+That bills to the organisation and avoids using a personal access token. Better for governance, and better for your weekend.
+You need two things.
+One: an organisation administrator enables "Copilot CLI" and "Allow use of Copilot CLI billed to the organization" in Copilot policy settings. If Copilot CLI is already enabled, the billing policy is on by default.
+Two: in each workflow's frontmatter, include copilot-requests: write under the permissions object.
+With that set, the Actions token is used for Copilot requests, so you don't need a COPILOT_GITHUB_TOKEN.
+If the Actions token doesn't have Copilot access from the organisation, the workflow fails when it sends Copilot requests. In that case, configure COPILOT_GITHUB_TOKEN instead.
+For detailed setup, see Using the built-in GITHUB_TOKEN.
+And that's the course! Let's recap the journey.
+Choose the surface, the mode, and the agent and model. Manage the context. Close the loop in GitHub. Control cost and risk. Design workflows from real business processes. Prove the value with evidence.
+Your next steps: try Your first agentic workflow in the quickstart, read Creating GitHub Agentic Workflows, and explore the full documentation site.
+Final soundbite: let agents do the legwork, keep humans at the steering wheel, and always show your evidence.
+Go build something brilliant. Thank you!
+
+## Slide 37
+
+And that's a wrap!
+Look at that slide. A laptop, a study guide, a certificate and a very good dog. That's the vibe for exam day.
+Let's do a quick recap of what you now know.
+Choose where the work happens, how much autonomy the agent gets, and which agent and model fit the job.
+Give the agent the right context, not the most context.
+Close the loop in GitHub, so the work is visible, reviewed and traceable.
+Know what it costs, and keep the agent on a leash with least privilege and human approval.
+Design workflows from real business processes, and say who decides what.
+Then prove the value with a baseline, evidence and honest numbers.
+And remember the big three. Define it, limit it, check it, own it.
+Agents do the legwork. You keep the steering wheel.
+For the exam, trust the frameworks and not the memorising. Ask yourself the questions. Where does the context live? How risky is it? How reversible is it? What's the evidence?
+If you can answer those, you can answer the exam.
+So go and build something brilliant. Go and pass that exam. And then go and give your dog a treat.
+Good luck, and thank you!
