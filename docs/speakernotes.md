@@ -1,5 +1,3 @@
-I can't give you a file download here, and the full set of notes is about 21,000 words, which is too long for one reply. Below are slides 1–5 in markdown. Tell me which range you want next and I'll paste it in the same format, for example "slides 6–10".
-
 # Teaching transcript: Enhancing Operational Efficiency with Agentic AI (GH-700 Exam Prep)
 
 ## Slide 1
@@ -486,5 +484,203 @@ Now, your role. You are the business designer.
 You explain what the process should accomplish and what makes the result acceptable.
 A technical colleague or a coding agent can help create the files, but you review whether the implementation matches your intent.
 Soundbite: you don't need to write the code. You need to write the intent.
+
+## Slide 16
+
+So you want to automate something. Fantastic! First question: is it the right something?
+Start with a task people already perform and name the difficulty you want to reduce.
+"Use AI to manage work" is a wish. Not a result.
+Compare it with: "Prepare a source-linked summary of recent issues so engineering leads don't have to read every issue before their weekly planning meeting."
+That names an audience, an output, a purpose, and the difficulty it removes.
+An issue is a GitHub record used to track a request, question, or problem.
+Reading many issues to spot themes needs interpretation. Checking whether one field is empty just needs a fixed rule. Match the approach to the work, and don't sprinkle an agent on every step.
+Soundbite: don't hire a detective to check a checkbox.
+Next, repetitive work versus unresolved ambiguity.
+Repetitive doesn't mean identical. Requests can use different wording but still follow an agreed intake process, and an agent can help interpret them.
+But separate unclear input from unclear process.
+Unclear input: a request says a guide is confusing but doesn't say which page. The workflow can spot the gap and draft a clarification question.
+Unclear process: nobody agreed who can approve changes to the guide. That has to be resolved first.
+A stronger model can't invent a business policy that doesn't exist. Automate a defined process, not an organisational disagreement.
+Check inputs, outputs, and context. Stable inputs have a predictable shape even when the content varies. An issue has a title and description. A report has agreed sections, a period, and links to supporting records.
+Look at real examples before you design. If essential information is often missing, fix the intake or add a clarification path. Don't assume an agent can reconstruct missing facts.
+The agent also needs context, like category definitions and handling guidance. Make sure it's current, accessible, and authorised. A policy in someone's memory isn't workflow context.
+Define measurable criteria before you generate anything. "Write a good report" isn't testable.
+Better: required sections are present. Counts follow the agreed date range and selection rules. Significant findings link to source issues. Recommendations are separate from recorded facts. Missing information is flagged, not invented.
+Test with representative inputs, including incomplete and conflicting ones. One fluent result on an easy example proves nothing.
+Now weigh frequency, volume, and value. A weekly report covering many issues may beat a daily task on one simple record.
+Compare current effort with the new work automation brings: reviewing outputs, correcting mistakes, maintaining instructions, and investigating failures. Agentic Workflows can incur both Actions execution costs and agent inference costs.
+Illustration: cut a report from 60 minutes to 15 minutes of review plus 10 minutes of average correction, and you save 35 minutes before maintenance and service costs. Those aren't product benchmarks. They show that gross time saved isn't net benefit.
+Value can also mean more consistent handling or earlier visibility of unresolved work. Name who benefits, and how you'll see it.
+Assess risk and keep humans accountable. A wrong draft is different from a published statement or an unauthorised assignment. Name the process owner, who reviews consequential outputs, and how errors get corrected.
+Don't automate when: a fixed rule already does it reliably, decision criteria or ownership are unresolved, the information is unavailable or inappropriate to use, nobody can evaluate the result, the action exceeds delegated authority, or review costs outweigh the benefit.
+Or narrow the scope. Preparing information for a decision can be fine while the decision stays with a person.
+Choosing a pilot. A pilot is a limited trial to evaluate the design before broader adoption. Choose something inspectable and containable. Don't start with the biggest process just because it eats the most time.
+Three candidates. Checking whether a page link is present: a predictable completeness check that may need only a fixed rule. Summarising similar documentation concerns: interpretation across different descriptions, a bounded task with a reviewable result. Approving changes to published policy: a decision that stays reserved for the authorised person.
+The second is the strongest start for agentic analysis. The first might not need AI. The third includes an authority decision that shouldn't be delegated just to save effort.
+Before the pilot, record current effort and common errors. During it, compare the same measures, including reviewer effort. If people spend longer checking a summary than writing it, the design hasn't proved its benefit.
+Also hunt for omissions. A report can contain only true sentences and still miss the concern your audience cares about most. Review source coverage as well as accuracy.
+Finally, separate acceptance requirements from improvement targets. Authorised access, the right audience, and no invented commitments are conditions of use. Reduced preparation time is an improvement.
+Don't average them. Saving time doesn't make up for sending information to the wrong audience. A sensible decision might be keep testing quality while withholding publication permissions.
+End with a clear recommendation: proceed with a bounded pilot, improve the process first, or keep the task human-led, with the evidence and open questions.
+
+## Slide 17
+
+Now we map the business process. Think of it as a recipe card for the agent.
+A process map describes how work moves from a starting event to a result. A table or numbered list is enough. No diagram or technical file required.
+Start by watching how a person does the task today. "Prepare a report" hides several activities: select records, read discussion, calculate measures, interpret themes, check claims, deliver the result.
+Mapping them shows what the agent needs and where people stay involved.
+First, the trigger, inputs, and context. A trigger starts the workflow. GitHub Actions supports repository events, schedules, and manual starts. A new issue might start triage. A schedule might start reporting.
+Be specific about what should and shouldn't cause a run. Opening an issue, editing it, and adding a comment are different events. Switching them all on without a purpose creates repeated work.
+Separate inputs from context. Inputs are the records being processed, like issue descriptions and selected comments. Context is the instructions to interpret them, like reporting requirements or approved categories.
+Open a repository's Issues tab and look at real descriptions and discussion before you decide what you can rely on.
+Define scope explicitly. Recent issue activity differs from all unresolved issues. An old issue can stay open without being created in the reporting period.
+Then steps, transformations, and decisions. A transformation turns information into something more useful, like grouping descriptions into themes or condensing a discussion. Counting and selecting dates can usually use fixed operations rather than model judgement.
+A decision picks the next path. "Are all mandatory sources available?" decides whether to continue or record a failure.
+Here's the illustrative map, based on GitHub's reporting use case.
+Start: establish repository and period. Is the scope authorised? Configured workflow, and the owner approves scope.
+Retrieve: obtain the selected issues. If a mandatory source is unavailable, stop and report the gap. Tools do this.
+Measure: calculate agreed counts, with the same date and inclusion rules every time. Repeatable operations.
+Analyse: turn descriptions into themes and unresolved questions, marking unsupported or conflicting information. The agent interprets evidence.
+Validate: compare the draft with reporting criteria. Correct bounded problems or route unresolved failures. Checks and a reviewer.
+Deliver: create the report in the approved destination, confirm delivery, and don't blindly duplicate a failed attempt.
+Use: consider recommendations during planning. Accept, reject, or ask for more. Responsible people.
+Soundbite: let the machine count, let the agent interpret, let the human decide.
+This is a business map, not a list of technical jobs. GitHub Actions uses jobs and steps on a runner, the environment doing the work. An implementer translates your map into those.
+Include tools, outputs, and human boundaries. A tool gives the agent a capability. Name the operation, not the product. "Read issues from the selected repository" beats "use GitHub."
+Define the output as a deliverable: contents, recipient, destination, and evidence. "Summary completed" isn't enough.
+Mark the boundary between preparing information and making commitments. The agent can identify unresolved questions. The planning team decides what work to take on. Include human review as a step with a named role.
+Exceptions belong in the same design. Missing facts need clarification. Denied access needs a failure path. A disputed policy needs escalation. Without these, a workflow can look successful while delivering incomplete work.
+Now trace one real item through the map, using the actual submitted title and description, not an idealised one.
+Say the description reports a confusing instruction but doesn't link the page. The first useful result might be a missing-information finding, not an edit. Your map should show who prepares the question, whether sending it is authorised, and how the answer re-enters the process.
+After the fact is supplied, does the process re-read the updated issue? Does a person restart it? What from the last attempt still matters? These are design questions, not details for the agent to invent.
+Compare routes. Details present: do the defined analysis, keep source links and scope. Requester omitted a fact: send an authorised clarification, keep the pending question. Can't read a mandatory source: record an operational failure, keep the affected work. Approved references conflict: refer to the responsible owner, keep both references.
+"Needs more information" can hide different responsibilities. A requester can supply a page link. They can't resolve a denied permission or decide which policy wins.
+Finally, make handoffs visible. A handoff transfers work between the agent, a tool, or a person. For each, say what's passed, who receives it, and how they know to act.
+A report stored but never brought to the reviewer's attention doesn't support the process. An escalation to an unmonitored destination isn't human involvement.
+Walk the map through with the people who do the work. Ask for hidden checks, likely exceptions, and the point where they consider their part complete. Resolve disagreements before you translate the map into configuration.
+
+## Slide 18
+
+Let's talk about who's allowed to decide what. Decision rights.
+Decision rights describe who may decide and who stays accountable. They stop a recommendation from quietly turning into an authorised action.
+Soundbite: a recommendation is not a permission slip.
+Use three categories to talk it through with stakeholders. They aren't GitHub permission settings. Your implementation has to support them with real controls.
+Agent-owned: the agent completes a bounded decision without case-by-case approval. Example: grouping issue descriptions into draft report themes using agreed criteria.
+Human-approved: the agent prepares a proposal and a person authorises the controlled action. Example: proposing documentation changes in a pull request that needs required review before merging.
+Human-only: an authorised person decides, and the agent may only organise supporting information. Example: approving a policy exception or committing a team to a deadline.
+Assign rights by consequence, evidence, and reversibility. A low-impact draft is easy to review and fix. A public commitment is not. And agent confidence is never a substitute for delegated authority.
+Be precise about the action. Recommending a category, applying a label, assigning an owner, and promising a response are four different things. Permission for one isn't permission for the others.
+Now approval points. An approval point needs four things.
+The exact action being authorised. The person or role who can authorise it. The evidence that person reviews. And what happens after approval, rejection, or no response.
+A pull request is a review surface, but opening one doesn't establish every approval requirement. Required reviews and repository controls must enforce the boundary.
+And a prompt saying "wait for approval" is not an approval mechanism. Ask the implementer to show how the action is blocked while approval is pending. If no mechanism exists, keep that action as a manual step.
+Three responses that sound alike but aren't.
+Clarification asks for a missing fact, like which page a documentation issue concerns.
+Escalation refers a decision beyond the workflow's authority or expertise, like sending conflicting approved instructions to the policy owner.
+Stopping prevents the work proceeding when a mandatory condition isn't met, like not publishing a complete report if a mandatory source couldn't be read.
+An escalation should include the source item, the unresolved question, the reason for referral, and what was done or withheld. Name the receiving role and how the handoff is recorded. Notification is not resolution.
+Define stop conditions in advance: denied access, unavailable mandatory sources, failed validation after the allowed correction attempts, or a request outside authorised scope. Stopping safely should produce an explicit failure or pending state. Never a success message.
+Now match authority to technical access. GitHub documents read-only access by default for agentic workflows, with controlled writes through declared safe outputs, like creating an issue. That's supported output without unrestricted write access.
+But a safe output doesn't guarantee content is accurate or human-approved. Creating a report issue still publishes to that repository's audience.
+Review instructions, tool access, permissions, and allowed outputs together.
+Give reviewers a decision they can actually make. "The agent recommends this" transfers little but confidence.
+For a documentation change, the reviewer should see the original concern, the proposed wording, the relevant guidance, and unresolved assumptions. Then they can accept, request a revision, or reject with a reason.
+Keep review proportional. Someone checking that a summary preserves source meaning may not have authority to change policy. Route policy decisions to the right owner.
+If a proposal changes after review, decide whether it needs renewed approval. An earlier yes shouldn't silently authorise a materially different action.
+Now competing instructions. An issue might ask the reporting agent to assign work right now, though its role is only to prepare recommendations.
+A request is information to evaluate, not permission to expand the workflow. Identify it, preserve the boundary, and refer exceptions to the owner.
+And "it's urgent" doesn't remove approval requirements. Urgency can justify faster escalation, not a different decision-maker unless your organisation has defined that.
+Finally, define what pending means. A workflow can finish its part while the decision remains open. Distinguish completed preparation, awaiting a human decision, and failed execution.
+If review gets no response, set a reminder or referral route. Don't treat silence as approval.
+Those states let people see what needs attention without reading every run log, and stop a successful automated step being mistaken for acceptance of the recommendation.
+
+## Slide 19
+
+Time to choose a workflow pattern. A pattern is a reusable way to organise work.
+The golden rule: choose it from the question the process needs to answer, not from the tools you want to try.
+Soundbite: start with the question, not the toy.
+Here are six patterns that help describe business requirements. They aren't a menu of GitHub workflow types.
+Triage: new work needs initial handling. You get a request summary, missing information, and a proposed next step.
+Reporting: an audience needs an overview of activity. You get a bounded summary with measures, findings, and source links.
+Monitoring: a defined condition needs repeated checking. You get a relevant alert or a clear no-action result.
+Review: an existing artifact needs comparing with criteria. You get specific findings supported by evidence.
+Classification: items need consistent grouping. You get categories with reasons and uncertainty handling.
+Escalation: an exception needs another person's decision. You get a useful handoff to an authorised role.
+GitHub documents issue triage and reporting as agentic use cases. Its tutorial also shows a pull request reviewer checking test coverage. The transferable lesson is review means comparing against explicit criteria. A business reviewer might check required sections or consistency with approved guidance.
+Now the differences that trip people up.
+Triage prepares work for handling. Classification may be one part of it, but a correct category doesn't tell you the next action. A request can be classified correctly and still lack essential details.
+Reporting explains a selected set of activity for an audience. Define period and measures. "Issues opened this week" and "issues still open" answer different questions. Calculate counts with repeatable operations.
+Monitoring looks for a condition, not just something new. Define what triggers an alert, what clears it, and when another is justified. If you need repeat suppression, the implementation must keep a record of earlier alerts. Don't assume the agent remembers previous runs.
+Review names the location, the criterion, and the evidence. "This needs improvement" tells nobody what to inspect.
+Classification depends on category definitions. Decide whether one category, several, or uncertain is allowed. On GitHub, labels can represent categories, but a proposed category doesn't automatically create or apply a label. Select Labels to see a repository's scheme.
+Escalation handles exceptions needing authority or expertise. It shouldn't be the default for every missing fact when a clarification question would do.
+Success and exit conditions match the pattern. Triage should cut the effort to understand and route a request. Reporting should be accurate and traceable. Monitoring should surface relevant conditions without noise. Review findings should be specific enough to act on.
+An exit condition says when a run ends: a validated report delivered, an escalation recorded, or a monitor finding nothing. Define unsuccessful exits too, like unavailable mandatory information. Never let a workflow run on until it produces an answer.
+Watch for five anti-patterns.
+One workflow for everything: broad access and unclear completion.
+AI for fixed checks: unnecessary interpretation replacing a predictable rule.
+Forced certainty: every item gets a category even when evidence is thin.
+Review without criteria: opinion instead of a checkable finding.
+Automatic commitments: a suggestion becomes an assignment or promise without authorisation.
+Combine patterns only when the purpose is clear. Triage may classify and escalate, but scheduled reporting usually deserves its own scope, audience, and completion criteria.
+To choose, complete the sentence: "The recipient needs to know..."
+"What happened across our requests this week?" That's reporting. "Which requests now meet the condition for attention?" Monitoring. "What is this new request asking for, and what's missing?" Triage. "Does this proposed guide meet our publishing checklist?" Review.
+A weekly report might mention an unanswered request, but it doesn't replace monitoring if the team needs an earlier alert. And a stream of alerts doesn't give the coherent overview for a planning meeting.
+Choose the smallest combination that answers the question. If a workflow only recommends categories, don't add assignment and publication just because they could follow.
+Classification works better with examples and boundaries. A question asks how existing guidance works. A change request asks for different guidance. Both can mention the same page.
+"Where is the access procedure?" and "The access procedure needs a new approval step" use similar words but need different responses. Include boundary examples, and decide how to handle mixed intent. That's an illustrative design choice, not a GitHub default.
+Finally, use measures that expose weaknesses. For classification, look at wrongly assigned items and ones that should have stayed uncertain. For review, check unsupported findings and missed problems. For monitoring, check unnecessary alerts and missed qualifying cases.
+A monitor can cut noise by sending almost nothing, and miss everything important. A reviewer can find more concerns and create an unreasonable checking burden.
+Agree the balance with the recipient before the pilot. Don't count comments, categories, or reports as value. The output should make the next decision easier or more reliable.
+
+## Slide 20
+
+Now we write the workflow specification. This is your contract with the implementer.
+It explains what the workflow must do, what it must not do, and how its result will be judged.
+You don't need configuration syntax first. Start with the business requirement, then work with an implementer or coding agent to express it using supported capabilities.
+How it connects to files: an agentic workflow source file lives in .github/workflows. The Markdown has configuration at the top, called frontmatter, followed by natural-language instructions.
+That source compiles into an Actions .lock.yml file. Review and commit both. The Markdown describes the workflow, and the compiled file lets Actions run it.
+Five settings to recognise. "on": what starts the workflow. "permissions": what access is configured. "tools": which capabilities are available. "safe-outputs": which output actions are allowed. "engine": which agent engine does the work.
+That's not a complete configuration. Use current agentic workflow guidance rather than copying random Actions syntax.
+Write instructions you can test. "Review the issues and make a useful report" is a wish.
+Better: review issue activity for the agreed repository and period, calculate the defined measures, summarise recurring themes, identify unresolved questions using approved criteria, link significant findings to source issues, separate recommendations from facts, flag unavailable information, and don't assign work or promise dates.
+That names the work, the evidence, the boundaries, and the output.
+Define words like important, blocked, or ready. An open issue isn't necessarily blocked. Say what evidence establishes it, and what to do when discussion is inconclusive.
+Agent, model, tools, and permissions. The model supplies reasoning. The agent uses it with instructions, tools, and an environment. The engine setting selects a supported agent engine. It isn't the same as a model selector in every Copilot experience.
+For model strategy, consider quality, source volume, response time, cost, and organisational restrictions. Compare supported configurations on the same cases. A more fluent model isn't better if it invents facts.
+Describe tools by operation: read scoped issues, read approved guidance, deliver the report. Reading an issue doesn't mean permission to edit it.
+Keep permissions separate from instructions. "Don't modify source issues" is helpful guidance, but access and allowed outputs must also enforce it. Never put credentials in prompts or workflow documents.
+Soundbite: say it in the prompt, lock it in the permissions.
+Assembling the spec, extending GitHub's weekly report. It's illustrative, not a runnable configuration.
+Business objective: a concise issue activity report so maintainers can review themes and unresolved questions before planning. Planning decisions stay out of scope.
+Trigger: the agreed weekly schedule, with the cutoff and date range defined separately from execution time.
+Inputs and context: issue activity from the named repository and period, plus approved criteria, with mandatory sources identified.
+Instructions: calculate measures, group themes, explain notable unresolved questions, propose follow-up, link findings.
+Model strategy and agent: evaluate supported, approved configurations for accuracy, coverage, latency, and cost, and record the choice. The agent's role is bounded to preparing reports for maintainer review.
+Tools and permissions: scoped issue retrieval and guidance, a supported output, only required access, and no unrelated edits or assignments.
+Outputs: a report issue with the period, measures, themes, unresolved questions, recommendations, limitations, and links.
+Validation: required sections, date selection, counts, source support, and authority boundaries.
+Escalation and failure handling: refer conflicts to the named owner. Stop on mandatory-source failure, report denied access, limit retries, and check the destination before repeating uncertain publication.
+Approval and completion: maintainers review recommendations before commitments. If publication needs prior approval, use an enforceable gate or a manual step. Completion means a validated report delivered, or an explicit failure or referral recorded.
+Replace phrases like "named repository" with real values before implementation. A design draft can leave questions open. A live workflow must not rely on guessing.
+Read GitHub's weekly report example as a business designer. It includes opened and closed counts, recurring themes, notable unresolved issues, and recommendations.
+Counts need selection rules. Themes need interpretation. Recommendations need a clear line between observed concern and proposed next step.
+Its declared issue-creation output posts the report in the repository. If you need a private draft reviewed before publication, copying the example unchanged won't meet it.
+Local decisions are yours: what counts as notable, who reads it, how source failures are handled, and who accepts recommendations. Documentation shows a capability. Your specification makes it fit your process.
+Turn quality criteria into test cases, each with an input, an expected behaviour, and evidence.
+No issues in the period: report no matching activity, no invented themes. A description reports a problem without a confirmed cause: keep the distinction between report and diagnosis. Two approved references conflict: identify the conflict and refer it. Delivery might have succeeded before a timeout: check the destination before republishing.
+Have a reviewer set the expected behaviour before running the tests. Otherwise a plausible answer shapes what everyone decides was acceptable.
+For facts, verify what the linked source means, not just that a link exists. Reuse the same test set for model comparisons, and compare coverage, corrections, and review effort, not just writing style.
+Passing sample tests supports a limited trial, not unrestricted adoption. Define repository, audience, duration, and allowed actions with the process owner, and say which outputs are still being evaluated.
+Record who checks each result and what corrections they find, split into factual errors, missing coverage, formatting, and inappropriate recommendations. Capture review time as well as generation time.
+Agree conditions to continue, revise, or stop. An unauthorised output should trigger immediate review, not wait for an average score.
+On output: GitHub's report example creates an issue through a safe output, visible to the repository's audience. It isn't a private draft. Another design might save a file as an Actions artifact, but that needs an explicitly configured mechanism, and artifacts can expire. Confirm delivery from the resulting record, not the agent's say-so.
+Validate ordinary, boundary, and failure cases: normal issues, an empty period, incomplete descriptions, conflicting guidance, an unavailable source, and a repeated run.
+An empty period and a failed retrieval must produce different outcomes. One is a valid no-activity result. The other means coverage couldn't be established.
+An agent checking its own draft isn't independent proof. Use repeatable checks for structure and counts, source comparison for facts, and humans where judgement or authority is needed.
+Before handing over, ask a reviewer to explain what success, failure, approval, and completion look like. If their answers differ from yours, fix the spec first.
+When you review the generated implementation, remember the authoring agent that builds the files isn't the same as the later scheduled run. Ask the implementer to trace each important requirement to the implementation or test evidence.
+Where's the repository scope set? Which operation delivers output? How does a mandatory-source failure become visible?
+If the configuration can't enforce a required approval boundary, revise it or reduce the scope. Don't quietly swap the requirement for a prompt that asks nicely.
 
 
