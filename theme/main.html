@@ -48,6 +48,7 @@
     {% if is_home %}<nav class="dots" aria-label="Story acts"><ol id="dots"></ol></nav>{% endif %}
 
     <div class="hud__actions">
+      <a class="btn" href="{{ ('text/' ~ page.url) | url }}">Text-only version</a>
       <a class="btn btn--ghost" href="{{ 'map/' | url }}">Course map</a>
       <button class="btn btn--icon" id="theme-toggle" type="button" aria-pressed="false">
         <span class="sr-only">Dark mode</span>
@@ -142,7 +143,7 @@
       <button class="btn" type="button" id="pitch-narrate" aria-pressed="false">Narrate</button>
       <label class="pitch__voice">Voice <select id="pitch-voice"></select></label>
       <button class="btn" type="button" id="pitch-script-toggle" aria-pressed="true">Script</button>
-      <a class="btn" href="{{ 'story-transcript/' | url }}">Full transcript</a>
+      <a class="btn" href="{{ 'text/story-transcript/' | url }}">Full transcript</a>
       <span id="pitch-count" aria-live="polite"></span>
       <span id="pitch-status" aria-live="polite"></span>
       <button class="btn" type="button" id="pitch-close">Close ✕</button>

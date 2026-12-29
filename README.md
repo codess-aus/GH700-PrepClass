@@ -3,7 +3,7 @@
 A cinematic, accessible study site for the **GH-700: Enhancing Operational Efficiency with Agentic AI** exam
 (credential: GitHub Certified: Agentic AI Business Professional).
 
-Live site (after the Pages workflow is added): https://codess-aus.github.io/GH700-PrepClass/
+Live site: https://codess-aus.github.io/GH700-PrepClass/
 
 ## What is inside
 
@@ -18,7 +18,11 @@ Live site (after the Pages workflow is added): https://codess-aus.github.io/GH70
 | `docs/speakernotes.md` | Teaching transcript (repository source, not published) |
 | `theme/`, `docs/css/`, `docs/js/` | Custom MkDocs theme, design system, world canvas, sound engine and story engine |
 | `scripts/course_map.py` | Builds the course map and fails if any objective is uncovered |
-| `scripts/hooks.py` | MkDocs hook that keeps one H1 per page |
+| `scripts/hooks.py` | Generates the transcript and text-only pages from the same course sources |
+
+Select **Text-only version** in the opening screen or site header to read the
+story, all 38 chapters, the learning path and resources without JavaScript,
+animation, images or audio. You can also open `/GH700-PrepClass/text/` directly.
 
 ## Build locally
 
@@ -37,9 +41,7 @@ Publishing uses a repository-owned GitHub Actions workflow at `.github/workflows
 `actions/upload-pages-artifact`, and deploys with `actions/deploy-pages` (main pushes and manual runs only;
 pull requests build only). Settings > Pages > Source must be **GitHub Actions**.
 
-> Status: the workflow file still needs to be added by a maintainer before the live site exists.
-
-To redeploy once it exists, push to `main` or run the workflow manually from the Actions tab (`workflow_dispatch`).
+To redeploy, push to `main` or run the workflow manually from the Actions tab (`workflow_dispatch`).
 
 ## Handy URL switches
 

@@ -6,14 +6,15 @@ hue: 168
 
 <div class="gate" id="gate" hidden>
   <canvas id="gate-canvas" aria-hidden="true"></canvas>
-  <button class="btn gate__skip" id="gate-skip" type="button">Skip intro</button>
   <div class="gate__panel">
     <p class="kicker">GH-700 exam prep · a 9-minute story, then 38 study pages</p>
     <h2>Agents do the legwork.<br>You keep the steering wheel.</h2>
+    <a class="btn" id="gate-text" href="text/">Text-only version</a>
     <div class="gate__row">
       <button class="btn btn--accent" id="gate-sound" type="button">Enter with sound</button>
       <button class="btn" id="gate-silent" type="button">Enter silently</button>
     </div>
+    <button class="btn gate__skip" id="gate-skip" type="button">Skip intro</button>
   </div>
   <p class="gate__caption" id="gate-caption" aria-live="polite"></p>
 </div>

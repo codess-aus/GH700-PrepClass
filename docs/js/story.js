@@ -110,6 +110,7 @@
   function startIntro(withSound) {
     if (withSound) Sound.enable(true);
     $(".gate__panel", gate).hidden = true;
+    $("#gate-skip").focus();
     runOpen();
   }
   const caption = $("#gate-caption");
@@ -207,7 +208,7 @@
     $("#gate-silent").addEventListener("click", () => startIntro(false));
     $("#gate-skip").addEventListener("click", () => endIntro());
     addEventListener("keydown", e => { if (e.key === "Escape" && !introDone) endIntro(); });
-    $("#gate-sound").focus();
+    $("#gate-text").focus();
     if (forceOpen) startIntro(false);
   } else if (gate) endIntro(false);
 
