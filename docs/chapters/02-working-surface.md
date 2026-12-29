@@ -65,7 +65,7 @@ Sessions in a cloud sandbox can be shared and **resumed across clients**: start 
 | **Stop** | **Stop session** in the session log viewer. This ends the run and keeps commits already pushed. |
 | **Archive** | Open a stopped session, choose the **More actions** menu, then archive it to remove it from your list. Cloud agent sessions can be archived, not deleted. |
 | **Delete a chat** | `/delete` deletes a conversation in Copilot Chat on GitHub.com. |
-| **Pin** | Some clients let you pin important conversations so they stay at the top of the list. Menu names vary by client and we could not verify the current GitHub.com control on the verification date, so check your client before relying on it. |
+| **Pin** | Some clients let you pin important conversations so they stay at the top of the list. Availability and menu names vary by client. |
 
 <div class="callout" markdown>
 <p><strong>Copilot CLI tip.</strong> <code>/chronicle</code> analyses your CLI session history. It can produce stand-up style summaries, tips, search and suggestions for improving your instructions.</p>

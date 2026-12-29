@@ -83,7 +83,7 @@ A self-critique loop makes the agent check its own draft against explicit criter
   "Report incomplete" listing the failed checks instead.
 ```
 
-Limits that make this safe: a **maximum number of revisions**, a **timeout** (`timeout-minutes`) and an **AI credit cap** (`max-ai-credits`). Remember that **an agent checking its own draft isn't independent proof**: use repeatable checks for structure and counts, source comparison for facts, and humans for judgement and authority. (We could not verify a dedicated "self-critique" frontmatter key in the current gh-aw reference; implement the loop in instructions and validation as above.)
+Limits that make this safe: a **maximum number of revisions**, a **timeout** (`timeout-minutes`) and an **AI credit cap** (`max-ai-credits`). Remember that **an agent checking its own draft isn't independent proof**: use repeatable checks for structure and counts, source comparison for facts, and humans for judgement and authority.
 
 ## Skills: reusable know-how
 

@@ -5,7 +5,7 @@ lede: The full skills-measured list for GH-700, with links to every chapter that
 control: 70
 ---
 
-All **60 objectives** across the four domains are covered. This page is generated from `docs/topics.md` by `scripts/course_map.py`, which fails the build if any objective has no chapter. Weightings come from the official study guide; see [sources](sources.md).
+Explore **60 objectives** across the four domains and find the chapters for each one. Weightings come from the official study guide; see [learning resources](resources.md).
 
 <section class="domain" markdown>
 

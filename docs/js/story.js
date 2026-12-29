@@ -231,7 +231,6 @@
   const dlg = $("#pitch");
   const P = { i: 0, playing: false, narrate: false, t0: 0, raf: 0, speaking: false, version: 0, opener: null };
   const el = id => document.getElementById(id);
-  const strip = s => s.replace(/\([^)]*\)/g, "").replace(/\s+/g, " ").trim();
   const synth = window.speechSynthesis;
   function voices() {
     const sel = el("pitch-voice"); if (!synth) { sel.disabled = true; return; }
@@ -245,7 +244,7 @@
   function speak() {
     if (!synth || !P.narrate) return;
     synth.cancel();
-    const v = ++P.version, u = new SpeechSynthesisUtterance(strip(SCENES[P.i].script));
+    const v = ++P.version, u = new SpeechSynthesisUtterance(SCENES[P.i].script);
     const chosen = synth.getVoices().find(x => x.name === el("pitch-voice").value);
     if (chosen) u.voice = chosen;
     u.rate = 0.92; u.pitch = 1;

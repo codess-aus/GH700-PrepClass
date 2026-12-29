@@ -69,9 +69,8 @@ def render(topics, chapters):
         "control: 70",
         "---",
         "",
-        f"All **{total} objectives** across the four domains are covered. This page is generated from "
-        "`docs/topics.md` by `scripts/course_map.py`, which fails the build if any objective has no chapter. "
-        "Weightings come from the official study guide; see [sources](sources.md).",
+        f"Explore **{total} objectives** across the four domains and find the chapters for each one. "
+        "Weightings come from the official study guide; see [learning resources](resources.md).",
         "",
     ]
     for domain, subs in topics:

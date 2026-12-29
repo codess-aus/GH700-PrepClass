@@ -50,7 +50,7 @@ Where does the context live? How risky is it? How reversible is it? What's the e
 
 - Work through the [course map](../map.md) and tick off every objective.
 - Score at least 6 of 7 on each knowledge check: [7](07-knowledge-check-1.md), [14](14-knowledge-check-2.md), [24](24-knowledge-check-3.md), [31](31-knowledge-check-4.md).
-- Complete the Microsoft Learn modules listed in [sources](../sources.md).
+- Complete the Microsoft Learn modules listed in [learning resources](../resources.md).
 - Do at least three hands-on exercises from the [workshop guide](../workshop.md).
 
 Agents do the legwork. You keep the steering wheel. Go and pass that exam, and then go and give your dog a treat.

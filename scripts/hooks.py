@@ -1,25 +1,34 @@
 """MkDocs hooks for the GH-700 site.
 
 - The page template already renders each page's <h1>, so any H1 inside the
-  Markdown body (for example in speakernotes.md) is demoted to <h2> to keep
-  one H1 per page and a logical heading order.
-- Pages without front matter get a sensible kicker and lede for the hero.
+  Markdown body is demoted to <h2> to keep a logical heading order.
+- The story transcript uses the same text as the home page narration.
 """
 
 import re
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
 
-DEFAULTS = {
-    "speakernotes.md": {
-        "kicker": "Presenter notes · all 37 slides",
-        "lede": "The word-for-word teaching transcript behind this course. Use it with pitch mode, or read it as a study script.",
-        "control": 70,
-    },
-}
+class StoryScenes(HTMLParser):
+    """Collect the same scene text used by the home story's narration."""
+
+    def __init__(self):
+        super().__init__()
+        self.scenes = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "section" and "act" in attrs.get("class", "").split():
+            self.scenes.append((attrs["data-title"], attrs["data-script"]))
 
 
 def on_page_markdown(markdown, page, config, files):
-    for key, value in DEFAULTS.get(page.file.src_uri, {}).items():
-        page.meta.setdefault(key, value)
+    if page.file.src_uri == "story-transcript.md":
+        scenes = StoryScenes()
+        scenes.feed((Path(config.docs_dir) / "index.md").read_text(encoding="utf-8"))
+        for title, script in scenes.scenes:
+            markdown += f"\n\n## {escape(title)}\n\n{escape(script)}\n"
     return markdown
 
 
