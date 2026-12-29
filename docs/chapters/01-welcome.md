@@ -46,10 +46,10 @@ When a scenario question feels unfamiliar, ask:
 
 ## How to use this site
 
-- The [home story](../index.md) is a nine-minute cinematic overview with a pitch mode you can present.
-- The 38 chapters follow the course slides in order. Each opens with the slide as its hero image, lists the exam objectives it covers, and ends with sources and a last-verified date.
+- The [home story](../index.md) introduces key ideas, with optional narration and a [story transcript](../story-transcript.md).
+- The 38 chapters explain the exam topics, list the objectives they cover, and include sources.
 - Four chapters are knowledge checks with interactive questions: [7](07-knowledge-check-1.md), [14](14-knowledge-check-2.md), [24](24-knowledge-check-3.md) and [31](31-knowledge-check-4.md).
-- The [workshop guide](../workshop.md) turns everything into a teachable session with timings, prerequisites and hands-on exercises.
+- The [workshop learning path](../workshop.md) brings together prerequisites, chapters and hands-on exercises.
 
 <div class="callout callout--gold" markdown>
 <p><strong>Study tip.</strong> Product names, menus and model lists change quickly. The exam rewards frameworks: appropriate autonomy, least privilege, evidence before acceptance and humans accountable for outcomes.</p>

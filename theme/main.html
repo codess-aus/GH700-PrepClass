@@ -120,8 +120,8 @@
   </main>
 
   <footer class="footer">
-    <p>Independent GH-700 study companion built from this repository's slides and transcript, checked against GitHub Docs and Microsoft Learn. Not an official Microsoft or GitHub product. Last verified <time datetime="{{ config.extra.verified }}">{{ config.extra.verified }}</time>.</p>
-    <p><a href="{{ 'map/' | url }}">Course map</a> · <a href="{{ 'workshop/' | url }}">Workshop guide</a> · <a href="{{ 'sources/' | url }}">Sources and 2026 updates</a> · <a href="{{ 'speakernotes/' | url }}">Presenter transcript</a> · <a href="{{ config.repo_url }}">Repository</a></p>
+    <p>Independent GH-700 study companion. Not an official Microsoft or GitHub product. Last verified <time datetime="{{ config.extra.verified }}">{{ config.extra.verified }}</time>.</p>
+    <p><a href="{{ 'map/' | url }}">Course map</a> · <a href="{{ 'workshop/' | url }}">Learning path</a> · <a href="{{ 'resources/' | url }}">Learning resources</a> · <a href="{{ 'story-transcript/' | url }}">Story transcript</a></p>
   </footer>
 
   {% if is_home %}
@@ -142,6 +142,7 @@
       <button class="btn" type="button" id="pitch-narrate" aria-pressed="false">Narrate</button>
       <label class="pitch__voice">Voice <select id="pitch-voice"></select></label>
       <button class="btn" type="button" id="pitch-script-toggle" aria-pressed="true">Script</button>
+      <a class="btn" href="{{ 'story-transcript/' | url }}">Full transcript</a>
       <span id="pitch-count" aria-live="polite"></span>
       <span id="pitch-status" aria-live="polite"></span>
       <button class="btn" type="button" id="pitch-close">Close ✕</button>

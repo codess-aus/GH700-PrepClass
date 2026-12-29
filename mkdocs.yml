@@ -2,7 +2,6 @@
 site_name: "Keep the Steering Wheel | GH-700 Exam Prep"
 site_url: https://codess-aus.github.io/GH700-PrepClass/
 site_description: Cinematic, accessible GH-700 (Enhancing Operational Efficiency with Agentic AI) exam preparation.
-repo_url: https://github.com/codess-aus/GH700-PrepClass
 edit_uri: ""
 
 theme:
@@ -33,7 +32,7 @@ markdown_extensions:
 exclude_docs: |
   assets/
   topics.md
-  resources.md
+  speakernotes.md
 
 validation:
   nav:
@@ -87,6 +86,6 @@ nav:
     - chapters/36-aw-usage-and-billing.md
     - chapters/37-organization-billing.md
     - chapters/38-exam-day.md
-  - Workshop guide: workshop.md
-  - Sources and 2026 updates: sources.md
-  - Presenter transcript: speakernotes.md
+  - Learning path: workshop.md
+  - Learning resources: resources.md
+  - Story transcript: story-transcript.md
