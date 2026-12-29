@@ -35,3 +35,9 @@ pre { white-space: pre-wrap; }
 code { font-size: 1rem; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: .3rem; border: 1px solid; text-align: start; vertical-align: top; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+#read-aloud { padding: .75rem; border: 1px solid; }
+#read-aloud label:not([hidden]) { display: block; margin-bottom: .5rem; }
+#read-aloud :is(button, select) { font: inherit; max-width: 100%; min-height: 44px; margin-block: .2rem; }
+#read-status:empty { margin: 0; }

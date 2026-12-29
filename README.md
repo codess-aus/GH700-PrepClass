@@ -15,14 +15,17 @@ Live site: https://codess-aus.github.io/GH700-PrepClass/
 | `docs/workshop.md` | Attendee learning path, prerequisites, exercises and cleanup |
 | `docs/resources.md` | Student learning resources |
 | `docs/story-transcript.md` | Accessible transcript of the home story |
-| `docs/speakernotes.md` | Teaching transcript (repository source, not published) |
+| `docs/speakernotes.md` | Full teaching transcript, published in the text edition |
 | `theme/`, `docs/css/`, `docs/js/` | Custom MkDocs theme, design system, world canvas, sound engine and story engine |
 | `scripts/course_map.py` | Builds the course map and fails if any objective is uncovered |
 | `scripts/hooks.py` | Generates the transcript and text-only pages from the same course sources |
 
-Select **Text-only version** in the opening screen or site header to read the
-story, all 38 chapters, the learning path and resources without JavaScript,
-animation, images or audio. You can also open `/GH700-PrepClass/text/` directly.
+Select **Text-only version** in the opening screen to open the full course on
+one page, or use the site header to switch the current page to text. The
+continuous edition at `/GH700-PrepClass/text/` includes the story, all 38
+chapters, the learning path, resources, and pitch and teaching transcripts.
+Use **Read aloud** for optional browser narration, starting at any section.
+The complete text works without JavaScript or audio.
 
 ## Build locally
 

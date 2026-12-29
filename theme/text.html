@@ -8,35 +8,70 @@
   <link rel="stylesheet" href="{{ 'css/text.css' | url }}">
 </head>
 <body>
+  {% macro course_content(item, content, heading) %}
+    {% if item.meta.lede %}<p>{{ item.meta.lede | e }}</p>{% endif %}
+    {% if item.meta.domain %}
+    <p>Exam domains: {{ item.meta.domain | join(', ') | e }}</p>
+    {% endif %}
+    {% if item.meta.alt %}<p><strong>Slide description:</strong> {{ item.meta.alt | e }}</p>{% endif %}
+    {% if item.meta.objectives %}
+    <{{ heading }}>Exam objectives</{{ heading }}>
+    <ul>{% for objective in item.meta.objectives %}<li>{{ objective | e }}</li>{% endfor %}</ul>
+    {% endif %}
+    {{ content }}
+    {% if item.meta.sources %}
+    <{{ heading }}>Sources</{{ heading }}>
+    <ul>{% for source in item.meta.sources %}<li><a href="{{ source.url | e }}">{{ source.title | e }}</a></li>{% endfor %}</ul>
+    {% endif %}
+  {% endmacro %}
   <a href="#main">Skip to content</a>
   <header>
     <nav aria-label="Text-only site">
       <ul>
-        <li><a href="{{ 'text/' | url }}">Text-only home</a></li>
+        <li><a href="{{ 'text/' | url }}">Full course in text</a></li>
         <li><a href="{{ 'text/map/' | url }}">Course map</a></li>
         <li><a href="{{ 'text/workshop/' | url }}">Learning path</a></li>
         <li><a href="{{ 'text/resources/' | url }}">Learning resources</a></li>
         <li><a href="{{ 'text/story-transcript/' | url }}">Pitch transcript</a></li>
+        <li><a href="{{ 'text/speakernotes/' | url }}">Full teaching transcript</a></li>
       </ul>
     </nav>
   </header>
   <main id="main" tabindex="-1">
+    {% if full_course %}
+    <h1>GH-700: Full course in text</h1>
+    <p>This continuous reading edition includes all 38 chapters, exercises, knowledge checks and answers, the story, and both transcripts. Read it here or use the optional browser narration.</p>
+    {% else %}
     {% if page.meta.kicker %}<p>{{ page.meta.kicker | e }}</p>{% endif %}
     <h1>{{ page.title | e }}</h1>
-    {% if original_page.is_homepage %}
-      <p>Read the GH-700 story and study materials without animation, images or audio. The course map links to all 38 study chapters.</p>
     {% endif %}
-    {% if page.meta.lede %}<p>{{ page.meta.lede | e }}</p>{% endif %}
-    {% if page.meta.domain %}
-    <p>Exam domains: {{ page.meta.domain | join(', ') | e }}</p>
-    {% endif %}
-    {% if page.meta.alt %}<p><strong>Slide description:</strong> {{ page.meta.alt | e }}</p>{% endif %}
-    {% if page.meta.objectives %}
-    <h2>Exam objectives on this page</h2>
-    <ul>{% for objective in page.meta.objectives %}<li>{{ objective | e }}</li>{% endfor %}</ul>
-    {% endif %}
-    {{ page.content }}
-    {% if original_page.file.src_uri == "map.md" %}
+    <div id="read-aloud" tabindex="-1" hidden>
+      <label id="read-start-label" hidden>Start narration at <select id="read-start"></select></label>
+      <button id="read-play" type="button">Read aloud</button>
+      <button id="read-stop" type="button" disabled>Stop narration</button>
+    </div>
+    <p id="read-status" role="status"></p>
+    {% if full_course %}
+    <nav id="course-contents" aria-labelledby="contents-heading">
+      <h2 id="contents-heading">Contents</h2>
+      <ul>
+        {% for id, item, content in full_course %}
+        <li><a href="#{{ id }}">{{ 'Story: ' if loop.first else '' }}{{ item.title | e }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    {% for id, item, content in full_course %}
+    <section id="{{ id }}" aria-labelledby="{{ id }}-title" data-read-section>
+      <h2 id="{{ id }}-title">{{ item.title | e }}</h2>
+      {% if item.meta.kicker %}<p>{{ item.meta.kicker | e }}</p>{% endif %}
+      {{ course_content(item, content, 'h3') }}
+    </section>
+    {% endfor %}
+    {% else %}
+    <div id="page-reading" data-read-section>
+    <span class="sr-only" data-read-title>{{ page.title | e }}</span>
+    {{ course_content(page, page.content, 'h2') }}
+    {% if original_page and original_page.file.src_uri == "map.md" %}
     <h2 id="all-chapters">All study chapters</h2>
     <ol>
       {% for chapter in nav.pages if chapter.file.src_uri.startswith('chapters/') %}
@@ -44,12 +79,10 @@
       {% endfor %}
     </ol>
     {% endif %}
-    {% if page.meta.sources %}
-    <h2>Sources for this page</h2>
-    <ul>{% for source in page.meta.sources %}<li><a href="{{ source.url | e }}">{{ source.title | e }}</a></li>{% endfor %}</ul>
+    </div>
     {% endif %}
   </main>
-  {% if original_page.previous_page or original_page.next_page %}
+  {% if original_page and (original_page.previous_page or original_page.next_page) %}
   <nav aria-label="Previous and next page">
     <ul>
       {% if original_page.previous_page %}<li><a href="{{ ('text/' ~ original_page.previous_page.url) | url }}">Previous: {{ original_page.previous_page.title | e }}</a></li>{% endif %}
@@ -58,8 +91,11 @@
   </nav>
   {% endif %}
   <footer>
+    {% if original_page %}
     <p><a href="{{ original_page.url | url }}">Open this page in the cinematic site</a></p>
+    {% endif %}
     <p>Independent GH-700 study companion. Not an official Microsoft or GitHub product. Last verified <time datetime="{{ config.extra.verified }}">{{ config.extra.verified }}</time>.</p>
   </footer>
+  <script src="{{ 'js/read-aloud.js' | url }}" defer></script>
 </body>
 </html>
